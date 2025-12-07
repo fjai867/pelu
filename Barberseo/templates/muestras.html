@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="content">
+    <section class="section">
+        <h2 class="section-title">Nuestras Muestras</h2>
+        <div class="section-content">
+            <p>Descubre algunos de nuestros trabajos más recientes. Cada estilo es único y diseñado especialmente para cada cliente.</p>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="{% static 'images/corte1.jpg' %}" alt="Muestra 1">
+                </div>
+                <h3 class="card-title">Corte Moderno</h3>
+                <p class="card-content">Corte de pelo moderno y elegante adaptado al estilo personal.</p>
+            </div>
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="{% static 'images/Corte2.jpg' %}" alt="Muestra 2">
+                </div>
+                <h3 class="card-title">Balayage</h3>
+                <p class="card-content">Técnica de coloración balayage para un look natural y sofisticado.</p>
+            </div>
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="{% static 'images/corte3.jpg' %}" alt="Muestra 3">
+                </div>
+                <h3 class="card-title">Peinado de Novia</h3>
+                <p class="card-content">Peinados especiales para ocasiones únicas e inolvidables.</p>
+            </div>
+            <div class="card">
+                <div class="image-placeholder">
+                    <img src="{% static 'images/Corte4.jpg' %}" alt="Muestra 4">
+                </div>
+                <h3 class="card-title">Tratamiento Capilar</h3>
+                <p class="card-content">Tratamientos profesionales para restaurar y revitalizar el cabello.</p>
+            </div>
+            <div class="card">
+                <div class="image-placeholder" style="height: 300px; margin: 0 0 20px 0;">
+                    Muestra 5
+                </div>
+                <h3 class="card-title">Colorimetría Creativa</h3>
+                <p class="card-content">Técnicas avanzadas de coloración para looks únicos y personalizados.</p>
+            </div>
+            <div class="card">
+                <div class="image-placeholder" style="height: 300px; margin: 0 0 20px 0;">
+                    Muestra 6
+                </div>
+                <h3 class="card-title">Corte Clásico</h3>
+                <p class="card-content">Cortes clásicos atemporales que nunca pasan de moda.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

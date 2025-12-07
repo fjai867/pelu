@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="content">
+    <section class="section">
+        <h2 class="section-title">Pide tu Cita</h2>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="form-container">
+            <form method="post" action="{% url 'cita' %}" id="citaForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="mail">Email</label>
+                    <input type="email" id="mail" name="mail" required>
+                </div>
+                
+                <!-- Calendario y Horarios -->
+                <div class="form-group">
+                    <label>Selecciona Fecha y Hora</label>
+                    <div class="calendar-container">
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <button type="button" class="calendar-nav-btn" id="prevMonth">&lt;</button>
+                                <h3 id="currentMonth"></h3>
+                                <button type="button" class="calendar-nav-btn" id="nextMonth">&gt;</button>
+                            </div>
+                            <div class="calendar-weekdays">
+                                <div>L</div>
+                                <div>M</div>
+                                <div>X</div>
+                                <div>J</div>
+                                <div>V</div>
+                                <div>S</div>
+                                <div>D</div>
+                            </div>
+                            <div class="calendar-days" id="calendarDays"></div>
+                        </div>
+                        <div class="time-slots-container">
+                            <h4>Horarios Disponibles</h4>
+                            <div class="time-slots" id="timeSlots">
+                                <p class="no-date-selected">Selecciona una fecha para ver los horarios disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="fecha" name="fecha" required>
+                    <input type="hidden" id="hora" name="hora" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="servicio">Servicio</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="">Selecciona un servicio</option>
+                        <option value="corte">Corte de pelo</option>
+                        <option value="color">Colorimetría</option>
+                        <option value="tratamiento">Tratamiento capilar</option>
+                        <option value="peinado">Peinado</option>
+                        <option value="completo">Servicio completo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="informacion">Información adicional (opcional)</label>
+                    <textarea id="informacion" name="informacion" placeholder="Cuéntanos cualquier detalle adicional..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+</div>
+{{ occupied_slots|json_script:"occupied-slots-data" }}
+<script src="{% static 'js/calendar.js' %}"></script>
+{% endblock %}

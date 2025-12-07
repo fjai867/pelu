@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Mi Peluquería</h1>
+        <p class="hero-subtitle">Estilismo e Imagen</p>
+        <p class="hero-description">
+            Somos una peluquería experta en estilismo e imagen. 
+            Realizamos todo tipo de tratamientos y peinados para que te sientas única.
+        </p>
+        <a href="{% url 'cita' %}" class="cta-button">Pide tu Cita</a>
+    </div>
+</section>
+
+<div class="content">
+    <div class="image-container">
+        <img src="{% static 'images/barberIvan.png' %}" alt="Foto Principal" class="main-image">
+    </div>
+
+    <section class="section">
+        <h2 class="section-title">Sobre Mi</h2>
+        <div class="section-content">
+            <p>
+                Somos una peluquería experta en estilismo e imagen. 
+                Formada por un equipo de jóvenes profesionales amantes de su trabajo que buscan mejorar cada día.
+            </p>
+            <p>
+                Realizamos todo tipo de tratamientos y peinados, colorimetría y balayage, cambios de look.
+                Ponte en nuestras manos y nos encargaremos de cuidar tu cabello y realizar un peinado 
+                que se adapte perfectamente a tu estilo.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3 class="card-title">Cortes de Pelo</h3>
+                <p class="card-content">
+                    Cortes modernos y clásicos adaptados a tu estilo personal.
+                </p>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Colorimetría</h3>
+                <p class="card-content">
+                    Técnicas de coloración profesional: mechas, balayage, reflejos y más.
+                </p>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Tratamientos</h3>
+                <p class="card-content">
+                    Tratamientos capilares para cuidar y revitalizar tu cabello.
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
