@@ -79,6 +79,9 @@
                 <button type="submit" class="submit-button">Enviar Solicitud</button>
             </form>
         </div>
+        <div class="anular-cita-container">
+            <a href="{% url 'anulacita' %}" class="anular-cita-button">Anular Cita</a>
+        </div>
     </section>
 </div>
 {{ occupied_slots|json_script:"occupied-slots-data" }}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="content">
+    <section class="section">
+        <h2 class="section-title">Panel de Administración</h2>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="menu-admin-container">
+            <div class="menu-admin-grid">
+                <a href="{% url 'admin_view' %}" class="menu-admin-card">
+                    <h3 class="card-title">Administrador de la página</h3>
+                    <p class="card-content">Accede al panel de administración de Django</p>
+                </a>
+                <a href="{% url 'citaspendientes' %}" class="menu-admin-card">
+                    <h3 class="card-title">Visualizar citas pendientes</h3>
+                    <p class="card-content">Visualiza todas las citas ocupadas pendientes</p>
+                </a>
+                <a href="{% url 'logout_view' %}" class="menu-admin-card">
+                    <h3 class="card-title">Salir</h3>
+                    <p class="card-content">Cerrar sesión y volver a la página principal</p>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+

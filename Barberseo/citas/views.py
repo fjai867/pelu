@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from .models import Cita
 from datetime import datetime, date
 from django.utils import timezone
@@ -94,9 +95,9 @@ def links(request):
 
 # Vista para la página de Login
 def login_view(request):
-    # Si el usuario ya está autenticado, redirigir al admin
+    # Si el usuario ya está autenticado, redirigir al menú
     if request.user.is_authenticated:
-        return redirect('admin:index')
+        return redirect('menulog')
     
     error = None
     if request.method == 'POST':
@@ -111,7 +112,7 @@ def login_view(request):
                 if user.is_superuser or user.is_staff:
                     login(request, user)
                     messages.success(request, f'¡Bienvenido, {user.username}!')
-                    return redirect('admin:index')
+                    return redirect('menulog')
                 else:
                     error = 'No tienes permisos para acceder al panel de administración.'
             else:
@@ -120,3 +121,65 @@ def login_view(request):
             error = 'Por favor, completa todos los campos.'
     
     return render(request, 'login.html', {'error': error})
+
+# Vista para el menú después del login
+@login_required
+def menulog(request):
+    return render(request, 'menulog.html')
+
+# Vista para acceder al administrador
+@login_required
+def admin_view(request):
+    # Verificar que el usuario tenga permisos de staff o superusuario
+    if request.user.is_staff or request.user.is_superuser:
+        return redirect('admin:index')
+    else:
+        messages.error(request, 'No tienes permisos para acceder al administrador.')
+        return redirect('menulog')
+
+# Vista para cerrar sesión
+@login_required
+def logout_view(request):
+    logout(request)
+    messages.success(request, 'Has cerrado sesión correctamente.')
+    return redirect('home')
+
+# Vista para visualizar citas pendientes
+@login_required
+def citaspendientes(request):
+    # Obtener todas las citas futuras o del día actual
+    hoy = date.today()
+    citas_pendientes = Cita.objects.filter(fecha__gte=hoy).order_by('fecha', 'hora')
+    
+    return render(request, 'citaspendientes.html', {'citas': citas_pendientes})
+
+# Vista para anular citas
+def anulacita(request):
+    citas = None
+    telefono = None
+    
+    if request.method == 'POST':
+        # Verificar si se está eliminando citas o buscando por teléfono
+        if 'citas_seleccionadas' in request.POST:
+            # Eliminar las citas seleccionadas
+            citas_ids = request.POST.getlist('citas_seleccionadas')
+            if citas_ids:
+                citas_eliminadas = Cita.objects.filter(id__in=citas_ids)
+                count = citas_eliminadas.count()
+                citas_eliminadas.delete()
+                messages.success(request, f'Se han eliminado {count} cita(s) correctamente.')
+                return redirect('anulacita')
+            else:
+                messages.error(request, 'Por favor, selecciona al menos una cita para eliminar.')
+        else:
+            # Buscar citas por teléfono
+            telefono = request.POST.get('telefono', '').strip()
+            if telefono:
+                hoy = date.today()
+                citas = Cita.objects.filter(telefono=telefono, fecha__gte=hoy).order_by('fecha', 'hora')
+                if not citas.exists():
+                    messages.info(request, 'No hay citas pendientes para este número de teléfono.')
+            else:
+                messages.error(request, 'Por favor, introduce un número de teléfono.')
+    
+    return render(request, 'anulacita.html', {'citas': citas, 'telefono': telefono})

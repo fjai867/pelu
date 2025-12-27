@@ -698,3 +698,315 @@ h1, h2, h3, h4, h5, h6 {
         grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
     }
 }
+
+/* Estilos para menú de administración */
+.menu-admin-container {
+    max-width: 1200px;
+    margin: 50px auto 0;
+}
+
+.menu-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.menu-admin-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 40px 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+}
+
+.menu-admin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    color: inherit;
+}
+
+.menu-admin-card .card-title {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #6b6b6b;
+}
+
+.menu-admin-card .card-content {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Responsive para menú de administración */
+@media (max-width: 768px) {
+    .menu-admin-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilos para tabla de citas pendientes */
+.citas-container {
+    max-width: 1400px;
+    margin: 30px auto 0;
+}
+
+.citas-table-wrapper {
+    overflow-x: auto;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.citas-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.citas-table thead {
+    background: linear-gradient(135deg, #6b6b6b 0%, #504f4f 100%);
+    color: #fff;
+}
+
+.citas-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.citas-table tbody tr {
+    border-bottom: 1px solid #e8e8e8;
+    transition: background-color 0.2s ease;
+}
+
+.citas-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.citas-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.citas-table td {
+    padding: 15px;
+    color: #333;
+    font-size: 14px;
+}
+
+.citas-summary {
+    margin-top: 20px;
+    text-align: center;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.citas-summary p {
+    color: #6b6b6b;
+    font-size: 16px;
+    margin: 0;
+}
+
+.no-citas {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.no-citas p {
+    color: #999;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.back-button-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Responsive para tabla de citas */
+@media (max-width: 768px) {
+    .citas-table {
+        font-size: 12px;
+    }
+    
+    .citas-table th,
+    .citas-table td {
+        padding: 10px 8px;
+    }
+    
+    .citas-table th {
+        font-size: 11px;
+    }
+}
+
+/* Estilos para botón Anular Cita */
+.anular-cita-container {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e8e8e8;
+}
+
+.anular-cita-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #999 0%, #777 100%);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.anular-cita-button:hover {
+    background: linear-gradient(135deg, #777 0%, #555 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    color: #fff;
+}
+
+/* Estilos para anular citas */
+.buscar-telefono-form {
+    max-width: 500px;
+    margin: 0 auto 40px;
+}
+
+.citas-anular-container {
+    max-width: 900px;
+    margin: 30px auto 0;
+}
+
+.citas-encontradas-title {
+    font-size: 22px;
+    color: #6b6b6b;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.citas-checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.cita-checkbox-item {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.cita-checkbox-item:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.cita-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.cita-checkbox {
+    margin-right: 15px;
+    margin-top: 5px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cita-info-card {
+    flex: 1;
+}
+
+.cita-info-row {
+    display: flex;
+    margin-bottom: 10px;
+    align-items: flex-start;
+}
+
+.cita-info-row:last-child {
+    margin-bottom: 0;
+}
+
+.cita-label {
+    font-weight: 600;
+    color: #6b6b6b;
+    min-width: 100px;
+    margin-right: 10px;
+}
+
+.cita-value {
+    color: #333;
+    flex: 1;
+}
+
+.eliminar-citas-actions {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e8e8e8;
+}
+
+.eliminar-button {
+    background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+    color: #fff;
+}
+
+.eliminar-button:hover {
+    background: linear-gradient(135deg, #b71c1c 0%, #8b0000 100%);
+}
+
+.no-citas-message {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    margin: 30px auto;
+    max-width: 600px;
+}
+
+.no-citas-message p {
+    color: #999;
+    font-size: 18px;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Responsive para anular citas */
+@media (max-width: 768px) {
+    .cita-checkbox-label {
+        padding: 15px;
+    }
+    
+    .cita-info-row {
+        flex-direction: column;
+        margin-bottom: 8px;
+    }
+    
+    .cita-label {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+    
+    .citas-encontradas-title {
+        font-size: 20px;
+    }
+}

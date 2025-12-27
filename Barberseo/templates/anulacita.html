@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="content">
+    <section class="section">
+        <h2 class="section-title">Anular Cita</h2>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div class="form-container">
+            <!-- Formulario para buscar por teléfono -->
+            <form method="post" action="{% url 'anulacita' %}" class="buscar-telefono-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="telefono">Introduce tu número de teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" 
+                           value="{{ telefono|default:'' }}" 
+                           placeholder="Ej: 123456789" required>
+                </div>
+                <button type="submit" class="submit-button">Buscar Citas</button>
+            </form>
+        </div>
+        
+        <!-- Mostrar citas encontradas -->
+        {% if citas is not None %}
+            {% if citas %}
+                <div class="citas-anular-container">
+                    <form method="post" action="{% url 'anulacita' %}" id="formEliminarCitas">
+                        {% csrf_token %}
+                        <input type="hidden" name="telefono" value="{{ telefono }}">
+                        <h3 class="citas-encontradas-title">Citas Pendientes Encontradas</h3>
+                        <div class="citas-checkbox-list">
+                            {% for cita in citas %}
+                            <div class="cita-checkbox-item">
+                                <label class="cita-checkbox-label">
+                                    <input type="checkbox" name="citas_seleccionadas" value="{{ cita.id }}" class="cita-checkbox">
+                                    <div class="cita-info-card">
+                                        <div class="cita-info-row">
+                                            <span class="cita-label">Fecha:</span>
+                                            <span class="cita-value">{{ cita.fecha|date:"d/m/Y" }}</span>
+                                        </div>
+                                        <div class="cita-info-row">
+                                            <span class="cita-label">Hora:</span>
+                                            <span class="cita-value">{{ cita.hora|time:"H:i" }}</span>
+                                        </div>
+                                        <div class="cita-info-row">
+                                            <span class="cita-label">Cliente:</span>
+                                            <span class="cita-value">{{ cita.nombre }}</span>
+                                        </div>
+                                        <div class="cita-info-row">
+                                            <span class="cita-label">Servicio:</span>
+                                            <span class="cita-value">{{ cita.get_servicio_display }}</span>
+                                        </div>
+                                        {% if cita.informacion %}
+                                        <div class="cita-info-row">
+                                            <span class="cita-label">Información:</span>
+                                            <span class="cita-value">{{ cita.informacion }}</span>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="eliminar-citas-actions">
+                            <button type="submit" class="submit-button eliminar-button">Eliminar Citas Seleccionadas</button>
+                        </div>
+                    </form>
+                </div>
+            {% else %}
+                <div class="no-citas-message">
+                    <p>No hay citas pendientes para este número de teléfono.</p>
+                </div>
+            {% endif %}
+        {% endif %}
+        
+        <div class="back-button-container">
+            <a href="{% url 'cita' %}" class="cta-button">Volver a Reservar Cita</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+

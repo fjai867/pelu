@@ -27,6 +27,11 @@ urlpatterns = [
     path('cita/', views.cita, name='cita'),
     path('links/', views.links, name='links'),
     path('login/', views.login_view, name='login'),
+    path('menulog/', views.menulog, name='menulog'),
+    path('admin-view/', views.admin_view, name='admin_view'),
+    path('logout/', views.logout_view, name='logout_view'),
+    path('citaspendientes/', views.citaspendientes, name='citaspendientes'),
+    path('anulacita/', views.anulacita, name='anulacita'),
 ]
 
 # Servir archivos estáticos en desarrollo

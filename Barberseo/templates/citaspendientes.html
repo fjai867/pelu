@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="content">
+    <section class="section">
+        <h2 class="section-title">Citas Pendientes</h2>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div class="citas-container">
+            {% if citas %}
+                <div class="citas-table-wrapper">
+                    <table class="citas-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Cliente</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Servicio</th>
+                                <th>Información</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cita in citas %}
+                            <tr>
+                                <td>{{ cita.fecha|date:"d/m/Y" }}</td>
+                                <td>{{ cita.hora|time:"H:i" }}</td>
+                                <td>{{ cita.nombre }}</td>
+                                <td>{{ cita.telefono }}</td>
+                                <td>{{ cita.mail }}</td>
+                                <td>{{ cita.get_servicio_display }}</td>
+                                <td>{{ cita.informacion|default:"-" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="citas-summary">
+                    <p><strong>Total de citas pendientes: {{ citas|length }}</strong></p>
+                </div>
+            {% else %}
+                <div class="no-citas">
+                    <p>No hay citas pendientes en este momento.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="back-button-container">
+            <a href="{% url 'menulog' %}" class="cta-button">Volver al Menú</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+
+
+
+
